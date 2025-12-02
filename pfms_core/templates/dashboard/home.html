@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | PFMS{% endblock %}
+
+{% block content %}
+<style>
+  /* ===============================
+     PFMS Dashboard - Modern Look
+  =============================== */
+  body {
+    background-color: #f8f9fa;
+    font-family: "Poppins", sans-serif;
+    color: #212529;
+  }
+
+  /* Header Section */
+  .dashboard-header {
+    background: linear-gradient(135deg, #0b5ed7, #0d6efd);
+    color: #fff;
+    padding: 70px 20px 60px;
+    text-align: center;
+    border-radius: 0 0 60px 60px;
+    box-shadow: 0 4px 20px rgba(13, 110, 253, 0.3);
+  }
+
+  .dashboard-header h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffc107, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dashboard-header p {
+    font-size: 1.1rem;
+    color: #e2e2e2;
+  }
+
+  /* Cards Section */
+  .stats-section {
+    margin-top: -50px;
+    padding: 0 20px 60px;
+  }
+
+  .stat-card {
+    background: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 35px 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  }
+
+  .stat-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+  }
+
+  .text-income { color: #198754; }
+  .text-expense { color: #dc3545; }
+  .text-savings { color: #0d6efd; }
+
+  /* Buttons */
+  .action-buttons {
+    text-align: center;
+    margin: 40px 0 60px;
+  }
+
+  .btn-custom {
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-weight: 600;
+    margin: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-custom:hover {
+    transform: scale(1.05);
+  }
+
+  /* Table Section */
+  .table-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  thead {
+    background: linear-gradient(90deg, #0b5ed7, #0d6efd);
+    color: #fff;
+  }
+
+  tbody tr:hover {
+    background-color: #f8f9fa;
+    transition: 0.2s ease;
+  }
+
+  .badge {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .dashboard-header h2 {
+      font-size: 2rem;
+    }
+    .stat-card {
+      margin-bottom: 20px;
+    }
+  }
+</style>
+
+<!-- ===============================
+     Dashboard Section
+=============================== -->
+<section class="dashboard-header">
+  <h2>Welcome, {{ user.username }} 👋</h2>
+  <p>Track your income, expenses, and savings in one place.</p>
+</section>
+
+<section class="stats-section container">
+  <div class="row justify-content-center g-4">
+    <!-- Total Income -->
+    <div class="col-md-4 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-icon text-income"><i class="bi bi-graph-up-arrow"></i></div>
+        <h5>Total Income</h5>
+        <p class="fs-4 fw-bold text-income">₹{{ total_income|floatformat:2 }}</p>
+      </div>
+    </div>
+
+    <!-- Total Expense -->
+    <div class="col-md-4 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-icon text-expense"><i class="bi bi-cash-stack"></i></div>
+        <h5>Total Expense</h5>
+        <p class="fs-4 fw-bold text-expense">₹{{ total_expense|floatformat:2 }}</p>
+      </div>
+    </div>
+
+    <!-- Savings -->
+    <div class="col-md-4 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-icon text-savings"><i class="bi bi-piggy-bank"></i></div>
+        <h5>Total Savings</h5>
+        <p class="fs-4 fw-bold text-savings">₹{{ total_savings|floatformat:2 }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <a href="{% url 'transactions:add' %}" class="btn btn-success btn-custom">
+      <i class="bi bi-plus-circle"></i> Add Transaction
+    </a>
+    <a href="{% url 'goals:list' %}" class="btn btn-warning btn-custom text-dark">
+      <i class="bi bi-bullseye"></i> View Goals
+    </a>
+  </div>
+
+  <!-- Recent Transactions -->
+  <div class="table-section mt-5">
+    <h4 class="fw-bold mb-4 text-primary text-center">Recent Transactions</h4>
+
+    {% if transactions %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle text-center">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in transactions|slice:":5" %}
+            <tr>
+              <td>{{ t.date }}</td>
+              <td>{{ t.title }}</td>
+              <td>{{ t.category }}</td>
+              <td>
+                {% if t.type == 'income' %}
+                  <span class="badge bg-success">Income</span>
+                {% else %}
+                  <span class="badge bg-danger">Expense</span>
+                {% endif %}
+              </td>
+              <td>{{ t.amount|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted text-center">No transactions found. Start by adding one!</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+{% endblock %}

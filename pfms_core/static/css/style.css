@@ -1,0 +1,179 @@
+/* =====================================
+   Navbar Styling - PFMS
+   ===================================== */
+.navbar {
+  background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+  transition: all 0.3s ease-in-out;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+/* =====================================
+   Navigation Links
+   ===================================== */
+.nav-link {
+  color: #ffc107 !important;       /* Default gold color */
+  font-weight: 500;
+  position: relative;
+  margin: 0 6px;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  transition: width 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 60%;
+}
+
+.nav-link:hover {
+  background-color: #ffc107;
+  color: #000 !important;
+}
+
+/* =====================================
+   Brand Logo / Text
+   ===================================== */
+.navbar-brand {
+  color: #ffc107 !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+
+/* =====================================
+   Dropdown Menu
+   ===================================== */
+.dropdown-menu {
+  border-radius: 10px;
+  padding: 0.5rem;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #ffca2c;
+  color: #000;
+  border-radius: 5px;
+}
+
+/* =====================================
+   Buttons (Login / Register)
+   ===================================== */
+.btn-warning {
+  color: #000;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-warning:hover {
+  background-color: #ffca2c;
+  transform: scale(1.05);
+}
+
+.btn-outline-light {
+  color: #ffc107;
+  border-color: #ffc107;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  color: #000;
+  background-color: #ffc107;
+  border-color: #ffc107;
+}
+
+/* =====================================
+   Responsive Design
+   ===================================== */
+@media (max-width: 991px) {
+  .navbar-nav {
+    margin-top: 10px;
+    background: linear-gradient(90deg, #0d6efd, #0b5ed7); /* keep visibility */
+    border-radius: 8px;
+    padding: 10px 0;
+  }
+
+  .nav-link {
+    text-align: center;
+    display: block;
+    padding: 10px 0;
+    margin: 0;
+  }
+
+  .btn {
+    width: 90%;
+    margin: 5px auto;
+    display: block;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+  }
+}
+
+
+
+
+
+/* ================================
+   Footer Styling - PFMS
+================================ */
+footer {
+  background: linear-gradient(90deg, #0b5ed7, #0d6efd); /* Gradient to match navbar */
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: auto;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease-in-out;
+  border-top: 2px solid #ffc107; /* Gold top border */
+}
+
+/* Hover animation for text */
+footer p {
+  margin-bottom: 0;
+  transition: color 0.3s ease;
+}
+
+footer p:hover {
+  color: #ffc107; /* Turns gold on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  footer {
+    font-size: 0.85rem;
+    padding: 0.8rem 0;
+  }
+}
+
+
+

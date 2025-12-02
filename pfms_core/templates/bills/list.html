@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% block title %}My Bills | PFMS{% endblock %}
+
+{% block content %}
+<style>
+  /* ===============================
+     PFMS My Bills Page Styling
+  =============================== */
+  body {
+    background-color: #f8f9fa;
+    font-family: "Poppins", sans-serif;
+    color: #212529;
+  }
+
+  /* Header */
+  .page-header {
+    background: linear-gradient(135deg, #0b5ed7, #0d6efd);
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px 70px;
+    border-radius: 0 0 50px 50px;
+    box-shadow: 0 4px 20px rgba(13, 110, 253, 0.25);
+  }
+
+  .page-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffc107, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .page-header p {
+    color: #e2e2e2;
+    font-size: 1rem;
+  }
+
+  /* Add Button */
+  .btn-add {
+    background-color: #198754;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 12px 28px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-add:hover {
+    background-color: #157347;
+    transform: scale(1.05);
+  }
+
+  /* Bills Section */
+  .bills-section {
+    margin: -60px auto 80px;
+    max-width: 1100px;
+    padding: 0 20px;
+  }
+
+  .bill-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .bill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .bill-card h5 {
+    font-weight: 600;
+    color: #0b5ed7;
+    margin-bottom: 8px;
+  }
+
+  .bill-card p {
+    margin-bottom: 6px;
+    color: #333;
+    font-size: 0.95rem;
+  }
+
+  .badge {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  .badge i {
+    margin-right: 3px;
+  }
+
+  /* Empty State */
+  .no-bills {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #6c757d;
+    padding: 40px 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-header {
+      padding: 40px 15px 60px;
+      border-radius: 0 0 35px 35px;
+    }
+
+    .page-header h2 {
+      font-size: 1.8rem;
+    }
+
+    .bill-card {
+      padding: 20px 16px;
+    }
+  }
+</style>
+
+<!-- ===============================
+     Header Section
+=============================== -->
+<section class="page-header">
+  <h2>My Bills</h2>
+  <p>Track upcoming, paid, and pending bills at a glance.</p>
+</section>
+
+<!-- ===============================
+     Bills Section
+=============================== -->
+<section class="bills-section">
+  <div class="text-center mb-4">
+    <a href="{% url 'bills:add' %}" class="btn btn-add">
+      <i class="bi bi-plus-circle"></i> Add New Bill
+    </a>
+  </div>
+
+  {% if bills %}
+    <div class="row g-4">
+      {% for bill in bills %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="bill-card">
+          <h5>{{ bill.title }}</h5>
+          <p>📂 Category: <strong>{{ bill.category }}</strong></p>
+          <p>💰 Amount: ₹{{ bill.amount|floatformat:2 }}</p>
+          <p>📅 Due Date: {{ bill.due_date|date:"M d, Y" }}</p>
+
+          {% if bill.is_paid %}
+            <span class="badge bg-success">
+              <i class="bi bi-check-circle"></i> Paid
+            </span>
+          {% elif bill.is_overdue %}
+            <span class="badge bg-danger">
+              <i class="bi bi-exclamation-triangle"></i> Overdue
+            </span>
+          {% else %}
+            <span class="badge bg-warning text-dark">
+              <i class="bi bi-clock"></i> Pending
+            </span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="no-bills">
+      <p>⚠️ No bills added yet. Start by adding your first one below!</p>
+    </div>
+  {% endif %}
+</section>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+{% endblock %}

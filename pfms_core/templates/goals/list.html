@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% block title %}My Goals | PFMS{% endblock %}
+
+{% block content %}
+<style>
+  /* ===============================
+     PFMS My Goals Page
+  =============================== */
+  body {
+    background-color: #f8f9fa;
+    font-family: "Poppins", sans-serif;
+    color: #212529;
+  }
+
+  /* Header */
+  .page-header {
+    background: linear-gradient(135deg, #0b5ed7, #0d6efd);
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px 70px;
+    border-radius: 0 0 50px 50px;
+    box-shadow: 0 4px 20px rgba(13, 110, 253, 0.25);
+  }
+
+  .page-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffc107, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .page-header p {
+    color: #e2e2e2;
+    font-size: 1rem;
+  }
+
+  /* Add Button */
+  .btn-add {
+    background-color: #198754;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 12px 28px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-add:hover {
+    background-color: #157347;
+    transform: scale(1.05);
+  }
+
+  /* Goals Section */
+  .goals-section {
+    margin: -60px auto 80px;
+    max-width: 1100px;
+    padding: 0 20px;
+  }
+
+  .goal-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .goal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .goal-card h5 {
+    font-weight: 600;
+    color: #0b5ed7;
+    margin-bottom: 8px;
+  }
+
+  .goal-card p {
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 0.95rem;
+  }
+
+  .progress {
+    height: 12px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    border-radius: 10px;
+    background: linear-gradient(90deg, #198754, #20c997);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .goal-deadline {
+    font-size: 0.9rem;
+    color: #6c757d;
+  }
+
+  /* No goals */
+  .no-goals {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #6c757d;
+    padding-top: 40px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-header {
+      padding: 40px 15px 60px;
+      border-radius: 0 0 35px 35px;
+    }
+
+    .page-header h2 {
+      font-size: 1.8rem;
+    }
+
+    .goal-card {
+      padding: 20px 16px;
+    }
+  }
+</style>
+
+<!-- ===============================
+     Header Section
+=============================== -->
+<section class="page-header">
+  <h2>My Financial Goals</h2>
+  <p>Track your savings progress and stay motivated.</p>
+</section>
+
+<!-- ===============================
+     Goals Section
+=============================== -->
+<section class="goals-section">
+  <div class="text-center mb-4">
+    <a href="{% url 'goals:add' %}" class="btn btn-add">
+      <i class="bi bi-plus-circle"></i> Add New Goal
+    </a>
+  </div>
+
+  {% if goals %}
+    <div class="row g-4">
+      {% for goal in goals %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="goal-card">
+          <h5>{{ goal.title }}</h5>
+          <p>🎯 Target: ₹{{ goal.target_amount|floatformat:2 }}</p>
+          <p>💰 Saved: ₹{{ goal.current_amount|floatformat:2 }}</p>
+          <p class="goal-deadline">📅 Deadline: {{ goal.deadline|date:"M d, Y" }}</p>
+
+          <div class="progress my-3">
+            <div class="progress-bar" style="width: {{ goal.progress_percentage }}%;">
+              {{ goal.progress_percentage|floatformat:0 }}%
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-goals">No goals added yet. Start by adding your first one!</p>
+  {% endif %}
+</section>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+{% endblock %}

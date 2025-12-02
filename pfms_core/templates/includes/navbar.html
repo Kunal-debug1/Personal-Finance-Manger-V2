@@ -1,0 +1,79 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient shadow-sm">
+  <div class="container py-2">
+
+    <!-- Logo / Brand -->
+    <a class="navbar-brand fw-bold fs-4" href="{% url 'dashboard:home' %}">
+      💰 PFMS
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <!-- 🏠 Home -->
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+             href="{% url 'dashboard:home' %}">Home</a>
+        </li>
+
+        <!-- 💳 Transactions -->
+        <li class="nav-item">
+          <a class="nav-link {% if 'transactions' in request.path %}active{% endif %}"
+             href="{% url 'transactions:list' %}">Transactions</a>
+        </li>
+
+        <!-- 🧾 Bills -->
+        <li class="nav-item">
+          <a class="nav-link {% if 'bills' in request.path %}active{% endif %}"
+             href="{% url 'bills:list' %}">Bills</a>
+        </li>
+
+        <!-- 🎯 Goals -->
+        <li class="nav-item">
+          <a class="nav-link {% if 'goals' in request.path %}active{% endif %}"
+             href="{% url 'goals:list' %}">Goals</a>
+        </li>
+
+        {% if user.is_authenticated %}
+          <!-- 👤 Dropdown for logged-in user -->
+          <li class="nav-item dropdown ms-3">
+            <a class="nav-link dropdown-toggle fw-semibold" href="#" id="navbarDropdown"
+               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              👋 {{ user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="{% url 'accounts:logout' %}">Logout</a></li>
+            </ul>
+          </li>
+        {% else %}
+          <!-- 🔐 Login & Register -->
+          <li class="nav-item ms-3">
+            <a class="btn btn-outline-light btn-sm px-3 me-2" href="{% url 'accounts:login' %}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-warning btn-sm px-3 fw-semibold" href="{% url 'accounts:register' %}">Register</a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Optional Navbar JS for hover effect -->
+<script>
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('mouseenter', () => link.classList.add('hovered'));
+    link.addEventListener('mouseleave', () => link.classList.remove('hovered'));
+  });
+</script>
